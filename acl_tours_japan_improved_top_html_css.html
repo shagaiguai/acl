@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ACL TOURS JAPAN | 日本の魅力を、あなたの目的に合わせて</title>
+  <meta name="description" content="インバウンド専門。富士山・日光・草津・東京など、団体・教育・視察・VIPの旅行手配を多言語（MN/JA/EN）でサポート。" />
+  <style>
+    :root{
+      --brand:#0052A3; /* ロゴに合わせた深い青 */
+      --accent:#00A7C7; /* 青緑アクセント */
+      --ink:#0f172a;
+      --muted:#475569;
+      --bg:#ffffff;
+      --bg-soft:#f8fafc;
+      --ring: rgba(0,82,163,.18);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2, 32, 71, .08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{opacity:.9}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,92vw);margin-inline:auto}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:#ffffffcc;backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid rgba(2,32,71,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-weight:900}
+    .brand h1{font-size:1.05rem;margin:0;letter-spacing:.06em}
+    .menu{display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center}
+    .menu a{padding:.55rem .7rem;border-radius:999px}
+    .menu a:hover{background:var(--bg-soft)}
+    .lang{display:flex;gap:.3rem;align-items:center}
+    .lang a{font-size:.88rem;color:#0f172a}
+    .lang .on{font-weight:700;color:var(--brand)}
+
+    /* Hero */
+    .hero{position:relative;min-height:64svh;display:grid;align-items:center;padding:64px 0;background:var(--bg-soft);overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:url('assets/img/hero-fuji.jpg') center/cover no-repeat;filter:brightness(.78);}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,22,61,.35),rgba(2,22,61,.20),rgba(2,22,61,.35))}
+    .hero .wrap{position:relative;z-index:1}
+    .hero h2{color:#fff;font-size:clamp(1.8rem,2.2vw + 1.4rem,3rem);line-height:1.15;margin:0 0 .6rem}
+    .hero p.lead{color:#e5f1ff;margin:0 0 1.2rem}
+    .btn{display:inline-flex;gap:.6rem;align-items:center;justify-content:center;padding:.85rem 1.1rem;border-radius:999px;font-weight:700}
+    .btn-primary{background:#ffffff;color:var(--brand)}
+    .btn-outline{border:1px solid #ffffffaa;color:#fff}
+
+    /* KPIs */
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .kpi{padding:14px;border-radius:14px;background:#ffffffcc;color:#0f172a;border:1px solid rgba(2,32,71,.08);backdrop-filter:saturate(140%) blur(6px)}
+    .kpi .n{font-weight:900;font-size:1.2rem}
+
+    /* Section */
+    .section{padding:56px 0}
+    .section h3{font-size:1.5rem;margin:0 0 10px}
+    .section p.section-lead{color:var(--muted);margin:0 0 22px}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:#fff;border:1px solid rgba(2,32,71,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card .img{aspect-ratio:16/10;background:#eef6ff;display:grid;place-items:center;color:#0a2a57;font-weight:800}
+    .card .body{padding:16px}
+    .card h4{margin:0 0 6px;font-size:1.1rem}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .tag{font-size:.78rem;padding:.28rem .5rem;border:1px solid rgba(2,32,71,.1);border-radius:999px;color:#334155;background:#fff}
+    .card .foot{margin-top:auto;padding:14px 16px;border-top:1px dashed rgba(2,32,71,.08);display:flex;justify-content:space-between;align-items:center}
+
+    /* Pills */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .pill{display:flex;gap:.7rem;align-items:flex-start;padding:16px;border-radius:16px;background:#fff;border:1px solid rgba(2,32,71,.06);box-shadow:var(--shadow)}
+    .pill b{font-size:1rem}
+
+    /* Review */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .review{background:#fff;border:1px solid rgba(2,32,71,.06);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+    .stars{letter-spacing:2px;color:#f59e0b}
+
+    /* CTA */
+    .cta{padding:44px;border:2px solid var(--ring);border-radius:20px;background:linear-gradient(180deg,#ffffff,#f8fbff);display:grid;gap:16px;justify-items:start}
+    .cta small{color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(2,32,71,.06);padding:26px 0;background:#fff}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{min-height:56svh}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:1fr}
+      .reviews{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .menu{display:none}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">ACL</div>
+        <h1>ACL TOURS JAPAN</h1>
+      </div>
+      <nav class="menu" aria-label="Primary">
+        <a href="#tours">ツアー</a>
+        <a href="#experiences">文化体験</a>
+        <a href="#edu">教育・視察</a>
+        <a href="#about">会社概要</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <div class="lang" aria-label="Language switcher">
+        <a class="on" href="#">JA</a><span>｜</span><a href="#">MN</a><span>｜</span><a href="#">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" role="banner">
+    <div class="overlay"></div>
+    <div class="container wrap">
+      <h2>日本の魅力を、あなたの目的に合わせて</h2>
+      <p class="lead">富士山・日光・草津温泉・東京。少人数から大型団体、教育・視察・VIPまで、多言語対応で安心の一気通貫手配。</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#contact">無料相談・見積もり</a>
+        <a class="btn btn-outline" href="#tours">人気ツアーを見る</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">10+ 年</div><div class="t">日蒙クロスボーダー経験</div></div>
+        <div class="kpi"><div class="n">30 名～</div><div class="t">団体受入の実績</div></div>
+        <div class="kpi"><div class="n">MN / JA / EN</div><div class="t">多言語サポート</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours -->
+  <section id="tours" class="section">
+    <div class="container">
+      <h3>人気のモデルコース</h3>
+      <p class="section-lead">季節と目的に合わせてカスタマイズ可能。料金は人数・時期により変動します。</p>
+      <div class="cards">
+        <article class="card">
+          <div class="img"><img src="assets/img/card-fuji.jpg" alt="富士山・箱根"></div>
+          <div class="body">
+            <h4>富士山・箱根 2日間</h4>
+            <p class="lead">芦ノ湖・温泉・ロープウェイ。御殿場アウトレット組み込み可。</p>
+            <div class="tags"><span class="tag">1泊2日</span><span class="tag">家族/団体</span><span class="tag">温泉</span></div>
+          </div>
+          <div class="foot"><a href="#contact">見積もり</a><span>¥¥ —</span></div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="assets/img/card-nikko.jpg" alt="日光・鬼怒川"></div>
+          <div class="body">
+            <h4>日光・鬼怒川 2日間</h4>
+            <p class="lead">世界遺産「東照宮」と渓谷の自然。歴史と癒やしを満喫。</p>
+            <div class="tags"><span class="tag">世界遺産</span><span class="tag">紅葉</span></div>
+          </div>
+          <div class="foot"><a href="#contact">見積もり</a><span>¥¥ —</span></div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="assets/img/card-kusatsu.jpg" alt="草津温泉・軽井沢"></div>
+          <div class="body">
+            <h4>草津温泉・軽井沢 2～3日</h4>
+            <p class="lead">日本を代表する名湯と高原リゾート。買い物と食の楽しみも。</p>
+            <div class="tags"><span class="tag">温泉</span><span class="tag">リゾート</span></div>
+          </div>
+          <div class="foot"><a href="#contact">見積もり</a><span>¥¥ —</span></div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="assets/img/card-tokyo.jpg" alt="東京ハイライト"></div>
+          <div class="body">
+            <h4>東京シティ ハイライト</h4>
+            <p class="lead">浅草・渋谷・お台場など、時間に合わせて効率よくご案内。</p>
+            <div class="tags"><span class="tag">日帰り</span><span class="tag">フォトスポット</span></div>
+          </div>
+          <div class="foot"><a href="#contact">見積もり</a><span>¥¥ —</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section id="experiences" class="section" style="background:var(--bg-soft)">
+    <div class="container">
+      <h3>日本文化体験</h3>
+      <p class="section-lead">目的に合わせてプログラムを設計（同時通訳・食事制限対応可）。</p>
+      <div class="grid-3">
+        <div class="pill">
+          <div class="logo" style="width:34px;height:34px;border-radius:10px">体</div>
+          <div>
+            <b>茶道・和菓子作り・着付け</b>
+            <p class="lead">写真・動画に映える体験をカスタム編成。</p>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="logo" style="width:34px;height:34px;border-radius:10px">学</div>
+          <div>
+            <b>教育・交流</b>
+            <p class="lead">学校訪問、企業見学、医療・歯科・製造など専門視察。</p>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="logo" style="width:34px;height:34px;border-radius:10px">優</div>
+          <div>
+            <b>VIP / プレミアム</b>
+            <p class="lead">専用車・通訳・上質宿でラグジュアリーに。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education / Inspection -->
+  <section id="edu" class="section">
+    <div class="container">
+      <h3>教育・視察ツアー</h3>
+      <p class="section-lead">学習目的・研究テーマに合わせて、学びの深い工程表を作成。</p>
+      <div class="grid-3">
+        <div class="pill"><b>大学・研究機関</b><span style="color:var(--muted)">事前質問票で最適化</span></div>
+        <div class="pill"><b>医療・歯科・製造</b><span style="color:var(--muted)">現場見学・交流会</span></div>
+        <div class="pill"><b>防災・環境</b><span style="color:var(--muted)">自治体・施設視察</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section" aria-label="reviews" style="background:var(--bg-soft)">
+    <div class="container">
+      <h3>お客様の声</h3>
+      <p class="section-lead">モンゴル・日本・他国からの参加者のレビュー（抜粋）。</p>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>学校交流と富士山が最高でした。言語サポートで安心して参加できました。</p>
+          <small>教育旅行（30名・モンゴル）</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>VIP手配がスムーズで、ホテルも移動も快適。会食も素晴らしかった。</p>
+          <small>VIP視察（4名・ビジネス）</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>日光・鬼怒川の歴史と自然が印象的。写真スポットをたくさん回れました。</p>
+          <small>家族旅行（5名）</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" class="section">
+    <div class="container cta">
+      <div class="badge">お問い合わせ</div>
+      <h3 style="margin:0">まずはご相談ください。最短 <u>当日中</u> に初回ご提案。</h3>
+      <small>営業日・混雑状況により前後する場合があります。</small>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:info@acltoursjapan.com">メールで相談</a>
+        <a class="btn" style="border:1px solid rgba(2,32,71,.12)" href="https://wa.me/">WhatsApp</a>
+        <a class="btn" style="border:1px solid rgba(2,32,71,.12)" href="tel:+81">お電話</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Trust -->
+  <section id="about" class="section">
+    <div class="container">
+      <h3>会社概要</h3>
+      <p class="section-lead">日本とモンゴルの両方に根ざした運営で、スピードと信頼を両立します。</p>
+      <div class="grid-3">
+        <div class="pill"><b>旅行手配業（手配旅行）</b><span style="color:var(--muted)">登録番号：<u>（登録番号を記載）</u></span></div>
+        <div class="pill"><b>安全第一</b><span style="color:var(--muted)">法令順守・旅行業約款</span></div>
+        <div class="pill"><b>キャッシュレス</b><span style="color:var(--muted)">カード・銀行振込対応</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="logo" style="width:32px;height:32px;border-radius:10px">ACL</div>
+        <div>
+          <b>ACL TOURS JAPAN</b><br/>
+          <small style="color:var(--muted)">© <span id="y"></span> ACL TOURS JAPAN. All rights reserved.</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#terms">利用規約</a>
+        <a href="#privacy">プライバシー</a>
+        <a href="#sitemap">サイトマップ</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
